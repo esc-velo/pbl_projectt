@@ -77,7 +77,7 @@
             <div class="inline-block px-4 py-1 border border-slate-800 rounded-full text-slate-500 text-[10px] font-mono mb-6 uppercase tracking-widest">ID: 2427030124</div>
             <h1 class="text-6xl md:text-7xl font-extrabold mb-8 uppercase leading-tight"><span class="gradient-text uppercase">TRUSTA2A - Security Protocol for A2A Communication</span></h1>
             <p class="text-slate-400 max-w-2xl mx-auto italic text-lg leading-relaxed border-l-2 border-blue-500/30 pl-6 text-left">
-                "Hypothesis/Project Statement: The project explores whether enforcing identity, trust, and risk checks at the communication layer — rather than within individual agents — can create safer and more resilient multi-agent AI systems."
+                "Hypothesis/Project Statement: How can multi-agent AI systems enforce reliable identity verification, adaptive trust governance, and pre-execution risk assessment at the communication layer without modifying individual agent logic so that unsafe behaviors are contained before they propagate across the ecosystem?"
             </p>
         </section>
 
@@ -117,8 +117,8 @@
                 <div class="space-y-3 text-[14.5px] text-slate-400 leading-relaxed">
                     <p>Recent research shows a shift from traditional ML toward autonomous agentic AI with planning, memory, and tool use.</p>
                     <p>Architectures like MaAS and NetMoniAI demonstrate scalable coordination, but realistic benchmarks reveal performance gaps.</p>
-                    <p>Security risks such as prompt injection, memory poisoning, and inter-agent privilege escalation remain major concerns.</p>
-                    <p>The TRiSM framework introduces governance through explainability, lifecycle controls, and protocol-level trust.</p>
+                    <p>Security risks such as prompt injection, memory poisoning, and interagent privilege escalation remain major concerns.</p>
+                    <p>The TRiSM framework introduces governance through explainability, lifecycle controls, and protocol level trust.</p>
                 </div>
             </div>
 
@@ -129,10 +129,10 @@
                 </h3>
 
                 <ul class="text-[14.5px] text-slate-400 space-y-3 leading-relaxed">
-                    <li class="flex gap-3"><span class="text-purple-400">•</span>Prior work addresses prompt injection but lacks inter-agent trust governance.</li>
+                    <li class="flex gap-3"><span class="text-purple-400">•</span>Prior work addresses prompt injection but lacks inter agent trust governance.</li>
                     <li class="flex gap-3"><span class="text-purple-400">•</span>Existing MAS lack centralized checkpoints for identity, history, and risk validation.</li>
-                    <li class="flex gap-3"><span class="text-purple-400">•</span>Communication-layer security frameworks remain underexplored.</li>
-                    <li class="flex gap-3"><span class="text-purple-400">•</span>TRUSTA2A introduces trust-governed routing without modifying agent logic.</li>
+                    <li class="flex gap-3"><span class="text-purple-400">•</span>Communication layer security frameworks remain underexplored.</li>
+                    <li class="flex gap-3"><span class="text-purple-400">•</span>TRUSTA2A introduces trust governed routing without modifying agent logic.</li>
                 </ul>
             </div>
 
@@ -173,52 +173,77 @@
         Results & <span class="text-blue-500">Validation</span>
     </h2>
 
-    <div class="grid md:grid-cols-2 gap-16 items-center">
+   <div class="grid md:grid-cols-2 gap-14 items-stretch">
 
-        <!-- LEFT: Chart -->
-        <div class="h-80">
-            <canvas id="resultsChart"></canvas>
-        </div>
 
-        <!-- RIGHT: Animated Security Scan -->
-        <div class="space-y-6">
+    <!-- LEFT -->
+    <div class="p-6 rounded-2xl bg-white/5 border border-white/10 shadow-inner space-y-4">
 
-            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 shadow-inner">
-                <span class="text-slate-400 font-bold uppercase text-xs tracking-widest">
-                    Protocol Scan Status
-                </span>
+    <span class="text-blue-400 font-bold uppercase text-xs tracking-widest">
+        Real-World Workflow Scenario
+    </span>
 
-                <div id="protocolScan" class="mt-6 space-y-4 text-sm text-slate-300">
-
-                    <div class="scan-item opacity-0 flex items-center gap-3">
-                        <span class="pulse-dot"></span>
-                        Identity spoofing attempts blocked via AIC verification
-                    </div>
-
-                    <div class="scan-item opacity-0 flex items-center gap-3">
-                        <span class="pulse-dot"></span>
-                        High-risk messages intercepted before execution (BRA)
-                    </div>
-
-                    <div class="scan-item opacity-0 flex items-center gap-3">
-                        <span class="pulse-dot"></span>
-                        Unsafe behavior triggered automatic quarantine (DTS)
-                    </div>
-
-                    <div class="scan-item opacity-0 flex items-center gap-3">
-                        <span class="pulse-dot"></span>
-                        Governed routing prevented cascading failures
-                    </div>
-
-                </div>
-            </div>
-
-            <p class="text-slate-500 text-sm italic text-justify leading-relaxed">
-                Validation is based on simulated adversarial scenarios evaluating identity enforcement,
-                risk interception, and trust-governed communication rather than traditional model accuracy metrics.
-            </p>
-        </div>
+    <!-- Diagram Container -->
+    <div class="flex justify-center items-center">
+        <img 
+            src="images/real-world-scenario.png"
+            alt="TRUSTA2A Secure AI Workflow Diagram"
+            class="w-[90%] max-w-xl rounded-xl opacity-90 hover:opacity-100 transition duration-500"
+        />
     </div>
+
+    <!-- Caption -->
+    <p class="text-slate-400 text-xs italic text-center leading-relaxed px-4">
+        TRUSTA2A governs communication between specialized AI agents in a hierarchical
+        software development workflow, enforcing identity verification, trust evaluation,
+        and behavioral risk assessment before task execution.
+    </p>
+
+    </div>
+
+
+    <!-- RIGHT: Protocol Scan -->
+    <div class="space-y-6 h-full flex flex-col">
+
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 shadow-inner flex-1">
+            <span class="text-slate-400 font-bold uppercase text-xs tracking-widest">
+                Protocol Scan Status
+            </span>
+
+            <div id="protocolScan" class="mt-6 space-y-4 text-sm text-slate-300">
+
+                <div class="scan-item flex items-center gap-3">
+                    <span class="pulse-dot"></span>
+                    Identity spoofing attempts blocked via AIC verification
+                </div>
+
+                <div class="scan-item flex items-center gap-3">
+                    <span class="pulse-dot"></span>
+                    High-risk messages intercepted before execution (BRA)
+                </div>
+
+                <div class="scan-item flex items-center gap-3">
+                    <span class="pulse-dot"></span>
+                    Unsafe behavior triggered automatic quarantine (DTS)
+                </div>
+
+                <div class="scan-item flex items-center gap-3">
+                    <span class="pulse-dot"></span>
+                    Governed routing prevented cascading failures
+                </div>
+
+            </div>
+        </div>
+
+        <p class="text-slate-500 text-sm italic text-justify leading-relaxed">
+            Validation is based on simulated adversarial scenarios evaluating identity enforcement,
+            risk interception, and trust-governed communication rather than traditional model accuracy metrics.
+        </p>
+
+    </div>
+
+</div>
+
 </section>
         <section id="team" class="text-center pt-10 border-t border-slate-900">
             <h2 class="text-[10px] font-black text-slate-600 uppercase tracking-[0.5em] mb-12">Academic Credits</h2>
