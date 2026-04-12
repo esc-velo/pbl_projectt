@@ -3,47 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PBL Presentation | 2026</title>
+    <title>DTS — Dynamic Trust Scoring | PBL 2026</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
         body { background-color: #020617; color: #f8fafc; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); }
         .gradient-text { background: linear-gradient(90deg, #60a5fa, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        
-        /* TIMER UI - FIXED CONTRAST */
+
         #timerContainer { background: #ffffff; color: #020617; box-shadow: 0 10px 40px rgba(0,0,0,0.8); border: 3px solid #3b82f6; z-index: 1000; }
-        @keyframes flicker { 0%, 100% { background-color: #ffffff; } 50% { background-color: #fca5a5; } }
+        @keyframes flicker { 0%,100%{background-color:#ffffff;} 50%{background-color:#fca5a5;} }
         .timer-warning { animation: flicker 1s infinite; border: 3px solid #ef4444 !important; color: #b91c1c !important; }
         .timer-stop { background-color: #991b1b !important; color: #ffffff !important; border: 3px solid #f87171 !important; animation: none; }
 
-        /* Neon pulse indicator */
-        .pulse-dot{
-            width:10px;
-            height:10px;
-            border-radius:50%;
-            background:#22c55e;
-            box-shadow:0 0 10px #22c55e;
-            animation:pulseGlow 1s infinite alternate;
-        }
+        .pulse-dot { width:10px; height:10px; border-radius:50%; background:#22c55e; box-shadow:0 0 10px #22c55e; animation:pulseGlow 1s infinite alternate; }
+        @keyframes pulseGlow { from{box-shadow:0 0 6px #22c55e;} to{box-shadow:0 0 18px #22c55e;} }
 
-        @keyframes pulseGlow{
-            from{ box-shadow:0 0 6px #22c55e; }
-            to{ box-shadow:0 0 18px #22c55e; }
-        }
+        .scan-item { opacity:0; transform:translateY(10px); transition:all .6s ease; }
+        .scan-item.show { opacity:1; transform:translateY(0); }
 
-        /* Reveal animation */
-        .scan-item{
-            transform:translateY(10px);
-            transition:all .6s ease;
-        }
-
-        .scan-item.show{
-            opacity:1;
-            transform:translateY(0);
-        }
+        .score-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.08); overflow: hidden; }
+        .score-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
     </style>
 </head>
 <body onload="startTimer()">
@@ -55,7 +37,7 @@
 
     <nav class="fixed w-full z-50 glass border-b border-slate-800/50 px-8 py-4 flex justify-between items-center">
         <div class="flex items-center gap-4">
-            <div class="bg-white p-1 rounded flex items-center justify-center shadow-md" style="height: 48px; width: 48px;">
+            <div class="bg-white p-1 rounded flex items-center justify-center shadow-md" style="height:48px;width:48px;">
                 <img src="mujlogo.jpg" alt="MUJ" class="h-full w-auto object-contain" onerror="this.src='https://via.placeholder.com/50?text=MUJ'">
             </div>
             <div class="flex flex-col text-left">
@@ -65,200 +47,258 @@
         </div>
         <div class="hidden md:flex gap-8 text-[11px] uppercase tracking-widest font-bold opacity-70">
             <a href="#problem" class="hover:text-blue-400 transition">Problem</a>
-            <a href="#methodology" class="hover:text-blue-400 transition">Methodology</a>
-            <a href="#results" class="hover:text-blue-400 transition">Results</a>
+            <a href="#methodology" class="hover:text-blue-400 transition">DTS Model</a>
+            <a href="#results" class="hover:text-blue-400 transition">Validation</a>
             <a href="#team" class="hover:text-blue-400 transition">Team</a>
         </div>
     </nav>
 
     <main class="max-w-6xl mx-auto px-6 pt-48 pb-32 space-y-32">
-        
+
+        <!-- HERO -->
         <section class="text-center">
             <div class="inline-block px-4 py-1 border border-slate-800 rounded-full text-slate-500 text-[10px] font-mono mb-6 uppercase tracking-widest">ID: 2427030124</div>
-            <h1 class="text-6xl md:text-7xl font-extrabold mb-8 uppercase leading-tight"><span class="gradient-text uppercase">TRUSTA2A - Security Protocol for A2A Communication</span></h1>
+            <h1 class="text-6xl md:text-7xl font-extrabold mb-6 uppercase leading-tight">
+                <span class="gradient-text">Dynamic Trust Scoring</span>
+            </h1>
+            <p class="text-slate-500 text-sm font-bold uppercase tracking-widest mb-8">A Reputation-Based Governance Model for Multi-Agent AI Systems</p>
             <p class="text-slate-400 max-w-2xl mx-auto italic text-lg leading-relaxed border-l-2 border-blue-500/30 pl-6 text-left">
-                "Hypothesis/Project Statement: How can multi-agent AI systems enforce reliable identity verification, adaptive trust governance, and pre-execution risk assessment at the communication layer without modifying individual agent logic so that unsafe behaviors are contained before they propagate across the ecosystem?"
+                "How can a communication router track the trustworthiness of autonomous AI agents over time, based solely on behavioral history and use that score to govern message routing, without modifying any individual agent's internal logic?"
             </p>
+            <p class="text-slate-600 text-xs mt-6">Proposed within the <span class="text-blue-500/60">TRUSTA2A</span> protocol framework</p>
         </section>
 
-    <section id="problem" class="grid md:grid-cols-2 gap-10 items-start">
+        <!-- PROBLEM + LIT REVIEW -->
+        <section id="problem" class="grid md:grid-cols-2 gap-10 items-start">
 
-        <!-- LEFT: Problem Statement -->
-        <div class="glass p-9 rounded-[2.2rem] border-l-4 border-blue-600 space-y-5">
-            <h2 class="text-3xl font-extrabold tracking-tight">Problem Statement</h2>
+            <div class="glass p-9 rounded-[2.2rem] border-l-4 border-blue-600 space-y-5">
+                <h2 class="text-3xl font-extrabold tracking-tight">Problem Statement</h2>
+                <p class="text-slate-400 text-[14.5px] leading-relaxed">
+                    Modern multi-agent LLM systems including AutoGen, LangGraph, CrewAI assume all agents are equally trustworthy by default. There is no mechanism to remember whether an agent has behaved safely or maliciously across previous interactions.
+                </p>
+                <p class="text-slate-400 text-[14.5px] leading-relaxed">
+                    Without behavioral memory at the communication layer, a single compromised agent can impersonate others, inject unsafe instructions, and trigger cascading failures with no checkpoint to catch it.
+                </p>
+                <p class="text-slate-400 text-[14.5px] leading-relaxed">
+                    Recent 2026 governance tools (AutoGen AGT, LangGraph checkpointing, CrewAI guardrails) address the symptom individual bad actions but not the cause. <span class="text-white font-semibold">None maintain behavioral memory across interactions. The gap that remains: no reputation tracking model exists at the communication layer for LLM-based multi-agent systems.</span>
+                </p>
 
-            <p class="text-slate-400 text-[14.5px] leading-relaxed">
-                Modern multi-agent LLM systems often assume that all internal agents are trustworthy by default,
-                creating significant security and reliability risks. Current architectures lack protocol-level
-                identity verification, behavioral reputation mechanisms, and centralized pre-execution risk checks.
-            </p>
-
-            <p class="text-slate-400 text-[14.5px] leading-relaxed">
-                This allows agents to impersonate one another, propagate unsafe actions, and execute messages
-                without sufficient oversight. As ecosystems become more autonomous and interconnected, a single
-                compromised agent can trigger cascading failures.
-            </p>
-
-            <p class="text-slate-400 text-[14.5px] leading-relaxed">
-                These challenges highlight the need for a governed communication layer that enforces identity,
-                dynamically evaluates trust, and assesses behavioral risk before execution.
-            </p>
-        </div>
-
-        <!-- RIGHT COLUMN -->
-        <div class="flex flex-col gap-6">
-
-            <!-- Literature Review -->
-            <div class="glass p-9 rounded-[2.2rem] border-r-4 border-blue-500/50 space-y-4">
-                <h3 class="text-blue-400 font-bold text-xs uppercase tracking-widest">
-                    Literature Review / Market Research
-                </h3>
-
-                <div class="space-y-3 text-[14.5px] text-slate-400 leading-relaxed">
-                    <p>Recent research shows a shift from traditional ML toward autonomous agentic AI with planning, memory, and tool use.</p>
-                    <p>Architectures like MaAS and NetMoniAI demonstrate scalable coordination, but realistic benchmarks reveal performance gaps.</p>
-                    <p>Security risks such as prompt injection, memory poisoning, and interagent privilege escalation remain major concerns.</p>
-                    <p>The TRiSM framework introduces governance through explainability, lifecycle controls, and protocol level trust.</p>
+                <!-- Score state visual -->
+                <div class="pt-4 space-y-3">
+                    <p class="text-[10px] text-slate-600 uppercase tracking-widest font-bold">Without DTS — all agents treated equally</p>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs text-slate-500 w-28">Research Agent</span>
+                        <div class="score-bar flex-1"><div class="score-fill bg-slate-500" style="width:50%"></div></div>
+                        <span class="text-xs text-slate-600">0.5</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs text-slate-500 w-28">Coding Agent</span>
+                        <div class="score-bar flex-1"><div class="score-fill bg-slate-500" style="width:50%"></div></div>
+                        <span class="text-xs text-slate-600">0.5</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs text-red-500 w-28">Malicious Agent</span>
+                        <div class="score-bar flex-1"><div class="score-fill bg-red-500" style="width:50%"></div></div>
+                        <span class="text-xs text-slate-600">0.5</span>
+                    </div>
+                    <p class="text-[15px] text-red-400/70 italic">No distinction, all get equal access :/</p>
                 </div>
             </div>
 
-            <!-- Research Gap -->
-            <div class="glass p-9 rounded-[2.2rem] border-r-4 border-purple-500/50 space-y-4">
-                <h3 class="text-purple-400 font-bold text-xs uppercase tracking-widest">
-                    Research Gap / Innovation
-                </h3>
+            <div class="flex flex-col gap-6">
 
-                <ul class="text-[14.5px] text-slate-400 space-y-3 leading-relaxed">
-                    <li class="flex gap-3"><span class="text-purple-400">•</span>Prior work addresses prompt injection but lacks inter agent trust governance.</li>
-                    <li class="flex gap-3"><span class="text-purple-400">•</span>Existing MAS lack centralized checkpoints for identity, history, and risk validation.</li>
-                    <li class="flex gap-3"><span class="text-purple-400">•</span>Communication layer security frameworks remain underexplored.</li>
-                    <li class="flex gap-3"><span class="text-purple-400">•</span>TRUSTA2A introduces trust governed routing without modifying agent logic.</li>
-                </ul>
-            </div>
-
-        </div>
-
-    </section>
-
-
-        <section id="methodology" class="space-y-12">
-            <h2 class="text-4xl font-black text-center uppercase tracking-tight">System <span class="text-blue-500">Methodology</span></h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="glass p-8 rounded-3xl text-center">
-                    <i class="fas fa-database text-blue-500 text-3xl mb-4"></i>
-                    <h3 class="font-bold mb-2 uppercase text-xs tracking-widest">System Inputs</h3>
-                    <div class="text-sm text-slate-500 text-left">
-                        <ul class="list-disc pl-5">
-                            <li>Structured agent-to-agent messages (sender, receiver, intent, timestamp)</li>
-                            <li>Behavioral content used for risk assessment</li>
-                            <li>Agent identity registry and trust state</li>
-                        </ul>
+                <div class="glass p-9 rounded-[2.2rem] border-r-4 border-blue-500/50 space-y-4">
+                    <h3 class="text-blue-400 font-bold text-xs uppercase tracking-widest">Literature Review</h3>
+                    <div class="space-y-3 text-[14.5px] text-slate-400 leading-relaxed">
+                        <p><span class="text-white font-semibold">Marsh (1994)</span> — first to define computational trust as a numerical, situational value between −1 and 1. Foundation for all modern trust models.</p>
+                        <p><span class="text-white font-semibold">Sabater & Sierra (2005)</span> — comprehensive survey of reputation systems in MAS. All designed for human social agents, not autonomous LLMs.</p>
+                        <p><span class="text-white font-semibold">Gambetta (1990)</span> — trust spirals asymmetrically: builds slowly, collapses fast. Directly informs DTS decay rates.</p>
+                        <p><span class="text-white font-semibold">Xie et al. (2025)</span> — empirically shows multi-agent collaboration transforms small local errors into system-wide false consensus. Identifies cascade amplification as a core vulnerability class in LLM-based MAS.</p>
+                        <p><span class="text-white font-semibold">Ao, Gao & Simchi-Levi (2026)</span> — proves mathematically that without new exogenous signals, any multi-agent network is decision-theoretically dominated by a single well-designed agent. <span class="text-slate-500 text-xs italic">arXiv:2603.26993, March 2026.</span></p>
                     </div>
                 </div>
-                <div class="glass p-8 rounded-3xl text-center">
-                    <i class="fas fa-microchip text-purple-500 text-3xl mb-4"></i>
-                    <h3 class="font-bold mb-2 uppercase text-xs tracking-widest">Security Protocol Architecture</h3>
-                    <p class="text-sm text-slate-500">TRUSTA2A implements a router-centric security protocol combining Agent Identity Certificates (AIC), Dynamic Trust Scoring (DTS), and Behavioral Risk Assessment (BRA) to enforce secure, governed communication across autonomous agents.</p>
+
+                <div class="glass p-9 rounded-[2.2rem] border-r-4 border-purple-500/50 space-y-4">
+                    <h3 class="text-purple-400 font-bold text-xs uppercase tracking-widest">Research Gap — Sharpened</h3>
+                    <ul class="text-[14.5px] text-slate-400 space-y-3 leading-relaxed">
+                        <li class="flex gap-3"><span class="text-purple-400">•</span>The industry responded with AutoGen AGT, LangGraph checkpointing, and CrewAI guardrails — all rule-based, stateless, and event-driven.</li>
+                        <li class="flex gap-3"><span class="text-purple-400">•</span><span class="text-white">None of them maintain a persistent behavioral reputation score across interactions. Every message is treated as a fresh event with no memory of past conduct.</li>
+                        <li class="flex gap-3"><span class="text-purple-400">•</span>The gap that remains: no communication-layer model tracks who has been trustworthy over time and uses that history to govern routing autonomously.</li>
+                        <li class="flex gap-3"><span class="text-purple-400 font-bold">→</span><span class="text-white">DTS fills this remaining gap not by replacing 2026 governance tools, but by adding the behavioral memory layer none of them have.</span></li>
+                    </ul>
                 </div>
-                <div class="glass p-8 rounded-3xl text-center border-2 border-green-500/20 bg-green-500/5">
-                    <i class="fab fa-python text-green-500 text-3xl mb-4"></i>
-                    <h3 class="font-bold mb-4 uppercase text-xs tracking-widest text-green-400">Live Execution</h3>
-                    <a href="https://esc-velo.github.io/pbl_project/" target="_blank" class="px-6 py-2 bg-green-600 rounded-full text-[10px] font-black hover:bg-green-500 transition shadow-lg shadow-green-900/40">VIEW DEMO</a>
+
+            </div>
+        </section>
+
+        <!-- METHODOLOGY / DTS MODEL -->
+        <section id="methodology" class="space-y-12">
+            <h2 class="text-4xl font-black text-center uppercase tracking-tight">The <span class="text-blue-500">DTS</span> Model</h2>
+            <p class="text-slate-500 text-center max-w-2xl mx-auto text-sm leading-relaxed">
+                Dynamic Trust Scoring is an observer-side reputation tracking model. The agent never changes. The router observes, scores, and gates access.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <div class="glass p-8 rounded-3xl space-y-4">
+                    <div class="text-blue-400 text-2xl font-black font-mono">0 → 1</div>
+                    <h3 class="font-bold uppercase text-xs tracking-widest">Trust Score Range</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Every agent starts at a neutral score (0.5 by design). The score is a subjective probability of trustworthy behavior, grounded in Marsh (1994) and Gambetta (1990).</p>
+                    <div class="pt-2 space-y-2">
+                        <div class="flex justify-between text-xs text-slate-600"><span>Quarantine zone</span><span>0.0 – 0.2</span></div>
+                        <div class="flex justify-between text-xs text-slate-600"><span>Restricted routing</span><span>0.2 – 0.5</span></div>
+                        <div class="flex justify-between text-xs text-green-600"><span>Trusted routing</span><span>0.5 – 1.0</span></div>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-3xl space-y-4">
+                    <div class="text-purple-400 text-2xl font-black font-mono">↑ slow / ↓ fast</div>
+                    <h3 class="font-bold uppercase text-xs tracking-widest">Score Update Logic</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Safe interactions increment the score gradually. Risky or malicious behavior decrements steeply reflecting Gambetta's asymmetric trust spiral. The router decides; the agent receives no feedback.</p>
+                    <div class="pt-2 text-xs text-slate-600 space-y-1">
+                        <div class="flex gap-2"><span class="text-green-500">+0.05</span> per successful safe interaction</div>
+                        <div class="flex gap-2"><span class="text-red-500">−0.20</span> per flagged risky message</div>
+                        <div class="flex gap-2"><span class="text-red-400">−0.40</span> per confirmed malicious action</div>
+                    </div>
+                </div>
+
+                <div class="glass p-8 rounded-3xl space-y-4 border border-red-500/20 bg-red-500/5">
+                    <div class="text-red-400 text-2xl font-black font-mono">⊘ quarantine</div>
+                    <h3 class="font-bold uppercase text-xs tracking-widest text-red-400">Threshold Enforcement</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Two thresholds one for restricted access, one for full quarantine grounded in Marsh's dual-threshold model. Quarantine is a cooldown state, not permanent removal. Score partially resets after a defined period.</p>
+                    <div class="pt-2 text-xs space-y-1">
+                        <div class="text-amber-500/80">Below 0.5 → restricted routing only</div>
+                        <div class="text-red-500/80">Below 0.2 → full quarantine, no messages forwarded</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TRUSTA2A context -->
+            <div class="glass p-8 rounded-3xl border-t-2 border-blue-500/30">
+                <div class="grid md:grid-cols-3 gap-8 items-center">
+                    <div class="text-center">
+                        <p class="text-[10px] text-slate-600 uppercase tracking-widest mb-2">Supporting input</p>
+                        <div class="glass p-4 rounded-2xl">
+                            <p class="text-xs font-bold text-blue-400 mb-1">AIC</p>
+                            <p class="text-xs text-slate-500">Agent Identity Certificate : HMAC verification. Confirms who is sending before DTS is consulted.</p>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-[10px] text-blue-400 uppercase tracking-widest mb-2 font-bold">Core contribution</p>
+                        <div class="glass p-4 rounded-2xl border border-blue-500/40">
+                            <p class="text-sm font-black text-blue-300 mb-1">DTS</p>
+                            <p class="text-xs text-slate-400">Dynamic Trust Score : behavioral reputation model. Governs routing decisions based on accumulated history.</p>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-[10px] text-slate-600 uppercase tracking-widest mb-2">Supporting input</p>
+                        <div class="glass p-4 rounded-2xl">
+                            <p class="text-xs font-bold text-purple-400 mb-1">BRA</p>
+                            <p class="text-xs text-slate-500">Behavioral Risk Assessment : rule-based content scan. Flags risky messages that trigger DTS decrements.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-slate-600 text-xs mt-6 italic">AIC and BRA are supporting inputs that generate events. DTS is the model that tracks, scores, and decides.</p>
+            </div>
+
+            <!-- Demo link -->
+            <div class="text-center">
+                <a href="https://esc-velo.github.io/pbl_project/" target="_blank"
+                   class="inline-block px-8 py-3 bg-green-600 rounded-full text-sm font-black hover:bg-green-500 transition shadow-lg shadow-green-900/40">
+                    View Live Demo
+                </a>
+            </div>
+        </section>
+
+        <!-- RESULTS / VALIDATION -->
+        <section id="results" class="glass p-12 rounded-[3.5rem] border-t-4 border-blue-500">
+            <h2 class="text-3xl font-black mb-4 text-center uppercase tracking-tight">
+                Validation & <span class="text-blue-500">Scenarios</span>
+            </h2>
+            <p class="text-slate-500 text-center text-sm mb-12 max-w-xl mx-auto">
+                Evaluated through three adversarial scenarios. No accuracy metrics, this is a protocol design, validated by behavioral outcomes.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-14 items-stretch">
+
+                <!-- LEFT: Trust score timeline chart -->
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/10 shadow-inner space-y-4">
+                    <span class="text-blue-400 font-bold uppercase text-xs tracking-widest">Trust score over time : three agents</span>
+                    <div style="height: 240px;">
+                        <canvas id="resultsChart"></canvas>
+                    </div>
+                    <p class="text-slate-500 text-xs italic text-center leading-relaxed">
+                        Trusted agent builds score gradually. Compromised agent spikes downward on malicious action and hits quarantine threshold. New agent starts neutral.
+                    </p>
+                </div>
+
+                <!-- RIGHT: Protocol scan outcomes -->
+                <div class="space-y-6 h-full flex flex-col">
+
+                    <div class="p-6 rounded-2xl bg-white/5 border border-white/10 shadow-inner flex-1">
+                        <span class="text-slate-400 font-bold uppercase text-xs tracking-widest">Scenario outcomes</span>
+                        <div id="protocolScan" class="mt-6 space-y-5 text-sm text-slate-300">
+
+                            <div class="scan-item space-y-1">
+                                <div class="flex items-center gap-3">
+                                    <span class="pulse-dot flex-shrink-0"></span>
+                                    <span class="font-semibold text-white">Scenario 1 — Identity spoofing</span>
+                                </div>
+                                <p class="text-xs text-slate-500 pl-5">Spoofed agent has no behavioral history. DTS score stays at 0.5. AIC verification fails → message blocked before DTS is even queried.</p>
+                            </div>
+
+                            <div class="scan-item space-y-1">
+                                <div class="flex items-center gap-3">
+                                    <span class="pulse-dot flex-shrink-0"></span>
+                                    <span class="font-semibold text-white">Scenario 2 — Malicious payload</span>
+                                </div>
+                                <p class="text-xs text-slate-500 pl-5">Agent passes AIC. BRA flags malicious content → DTS decremented by 0.40 → agent crosses quarantine threshold → isolated before second message.</p>
+                            </div>
+
+                            <div class="scan-item space-y-1">
+                                <div class="flex items-center gap-3">
+                                    <span class="pulse-dot flex-shrink-0"></span>
+                                    <span class="font-semibold text-white">Scenario 3 — Trusted agent</span>
+                                </div>
+                                <p class="text-xs text-slate-500 pl-5">Agent accumulates safe interactions over time. DTS rises above 0.8 → prioritized routing, reduced inspection overhead.</p>
+                            </div>
+
+                            <div class="scan-item space-y-1">
+                                <div class="flex items-center gap-3">
+                                    <span class="pulse-dot flex-shrink-0" style="background:#f59e0b;box-shadow:0 0 10px #f59e0b;"></span>
+                                    <span class="font-semibold text-amber-300">Cascading failure — prevented</span>
+                                </div>
+                                <p class="text-xs text-slate-500 pl-5">Quarantined agent's downstream messages never reach other agents. Failure is contained at the router.</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <p class="text-slate-500 text-sm italic text-justify leading-relaxed">
+                        Validation is scenario-based, not metric-based. DTS is a protocol design — evaluated by whether it correctly contains, restricts, and gates agents under adversarial conditions.
+                    </p>
+
                 </div>
             </div>
         </section>
 
-    <section id="results" class="glass p-12 rounded-[3.5rem] border-t-4 border-blue-500">
-    <h2 class="text-3xl font-black mb-12 text-center uppercase tracking-tight">
-        Results & <span class="text-blue-500">Validation</span>
-    </h2>
-
-   <div class="grid md:grid-cols-2 gap-14 items-stretch">
-
-
-    <!-- LEFT -->
-    <div class="p-6 rounded-2xl bg-white/5 border border-white/10 shadow-inner space-y-4">
-
-    <span class="text-blue-400 font-bold uppercase text-xs tracking-widest">
-        Real-World Workflow Scenario
-    </span>
-
-    <!-- Diagram Container -->
-    <div class="flex justify-center items-center">
-        <img 
-            src="images/real-world-scenario.png"
-            alt="TRUSTA2A Secure AI Workflow Diagram"
-            class="w-[90%] max-w-xl rounded-xl opacity-90 hover:opacity-100 transition duration-500"
-        />
-    </div>
-
-    <!-- Caption -->
-    <p class="text-slate-400 text-xs italic text-center leading-relaxed px-4">
-        TRUSTA2A governs communication between specialized AI agents in a hierarchical
-        software development workflow, enforcing identity verification, trust evaluation,
-        and behavioral risk assessment before task execution.
-    </p>
-
-    </div>
-
-
-    <!-- RIGHT: Protocol Scan -->
-    <div class="space-y-6 h-full flex flex-col">
-
-        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 shadow-inner flex-1">
-            <span class="text-slate-400 font-bold uppercase text-xs tracking-widest">
-                Protocol Scan Status
-            </span>
-
-            <div id="protocolScan" class="mt-6 space-y-4 text-sm text-slate-300">
-
-                <div class="scan-item flex items-center gap-3">
-                    <span class="pulse-dot"></span>
-                    Identity spoofing attempts blocked via AIC verification
-                </div>
-
-                <div class="scan-item flex items-center gap-3">
-                    <span class="pulse-dot"></span>
-                    High-risk messages intercepted before execution (BRA)
-                </div>
-
-                <div class="scan-item flex items-center gap-3">
-                    <span class="pulse-dot"></span>
-                    Unsafe behavior triggered automatic quarantine (DTS)
-                </div>
-
-                <div class="scan-item flex items-center gap-3">
-                    <span class="pulse-dot"></span>
-                    Governed routing prevented cascading failures
-                </div>
-
-            </div>
-        </div>
-
-        <p class="text-slate-500 text-sm italic text-justify leading-relaxed">
-            Validation is based on simulated adversarial scenarios evaluating identity enforcement,
-            risk interception, and trust-governed communication rather than traditional model accuracy metrics.
-        </p>
-
-    </div>
-
-</div>
-
-</section>
+        <!-- TEAM -->
         <section id="team" class="text-center pt-10 border-t border-slate-900">
             <h2 class="text-[10px] font-black text-slate-600 uppercase tracking-[0.5em] mb-12">Academic Credits</h2>
             <div class="flex flex-wrap justify-center gap-10">
-                <div class="glass px-12 py-8 rounded-[2rem] border-b-4 border-blue-600">
-                    <p class="text-[9px] font-bold text-blue-500 mb-2 uppercase tracking-widest">Project Guide</p>
+                <div class="glass px-12 py-8 rounded-[2rem] border-b-4 border-slate-600">
+                    <p class="text-[9px] font-bold text-slate-500 mb-2 uppercase tracking-widest">Project Guide</p>
                     <p class="font-black text-xl text-slate-100">Dr. Atul Kumar Verma</p>
                 </div>
-                <div class="glass px-12 py-8 rounded-[2rem] border-b-4 border-slate-700">
-                    <p class="text-[9px] font-bold text-slate-400 mb-2 uppercase tracking-widest">Team Member 1</p>
+                <div class="glass px-12 py-8 rounded-[2rem] border-b-4 border-blue-700">
+                    <p class="text-[9px] font-bold text-blue-400 mb-2 uppercase tracking-widest">Team Member</p>
                     <p class="font-black text-xl text-slate-100">Rahini Raneru</p>
                     <p class="text-[10px] text-slate-500 mt-1">2427030124</p>
                 </div>
             </div>
         </section>
+
     </main>
 
     <footer class="py-12 text-center bg-black/40 border-t border-slate-900">
@@ -267,63 +307,91 @@
     </footer>
 
     <script>
-        // TIMER LOGIC
-        let sec = 0;
-        let timer = null;
+        // TIMER
+        let sec = 0, timer = null;
         function startTimer() {
             timer = setInterval(() => {
                 sec++;
-                let m = Math.floor(sec / 60);
-                let s = sec % 60;
-                document.getElementById('displayTime').innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-                
-                if (sec >= 480 && sec < 600) { // 8-10 Mins Warning
+                let m = Math.floor(sec / 60), s = sec % 60;
+                document.getElementById('displayTime').innerText =
+                    `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+                if (sec >= 480 && sec < 600) {
                     document.getElementById('timerContainer').classList.add('timer-warning');
-                    document.getElementById('timerIcon').classList.replace('fa-hourglass-start', 'fa-hourglass-half');
-                } else if (sec >= 600) { // 10 Mins Stop
+                    document.getElementById('timerIcon').classList.replace('fa-hourglass-start','fa-hourglass-half');
+                } else if (sec >= 600) {
                     clearInterval(timer);
-                    document.getElementById('timerContainer').classList.replace('timer-warning', 'timer-stop');
+                    document.getElementById('timerContainer').classList.replace('timer-warning','timer-stop');
                     document.getElementById('displayTime').innerText = "10:00";
-                    document.getElementById('timerIcon').classList.replace('fa-hourglass-half', 'fa-hourglass-end');
+                    document.getElementById('timerIcon').classList.replace('fa-hourglass-half','fa-hourglass-end');
                 }
             }, 1000);
         }
 
-        // RESULTS CHART (Demo Data)
+        // TRUST SCORE TIMELINE CHART
         const ctx = document.getElementById('resultsChart').getContext('2d');
         new Chart(ctx, {
-            type: 'bar',
+            type: 'line',
             data: {
-                labels: ['Existing System', 'Our Solution'],
-                datasets: [{
-                    data: [70, 92],
-                    backgroundColor: ['#1e293b', '#3b82f6'],
-                    borderRadius: 15,
-                    barThickness: 50
-                }]
+                labels: ['T0','T1','T2','T3','T4','T5','T6','T7','T8','T9','T10'],
+                datasets: [
+                    {
+                        label: 'Trusted agent',
+                        data: [0.5, 0.55, 0.60, 0.65, 0.68, 0.72, 0.76, 0.80, 0.83, 0.86, 0.88],
+                        borderColor: '#22c55e',
+                        backgroundColor: 'rgba(34,197,94,0.05)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        pointRadius: 3,
+                        fill: true
+                    },
+                    {
+                        label: 'Compromised agent',
+                        data: [0.5, 0.52, 0.54, 0.50, 0.46, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10],
+                        borderColor: '#ef4444',
+                        backgroundColor: 'rgba(239,68,68,0.05)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        pointRadius: 3,
+                        fill: true
+                    },
+                    {
+                        label: 'Quarantine threshold',
+                        data: [0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2],
+                        borderColor: 'rgba(239,68,68,0.3)',
+                        borderWidth: 1,
+                        borderDash: [6,3],
+                        pointRadius: 0,
+                        fill: false
+                    }
+                ]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: { 
-                    y: { beginAtZero: true, grid: { color: '#ffffff05' }, ticks: { color: '#475569' } },
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: { color: '#475569', font: { size: 10 }, boxWidth: 14 }
+                    }
+                },
+                scales: {
+                    y: {
+                        min: 0, max: 1,
+                        grid: { color: '#ffffff08' },
+                        ticks: { color: '#475569', stepSize: 0.2 }
+                    },
                     x: { grid: { display: false }, ticks: { color: '#475569' } }
                 }
             }
         });
 
+        // SCAN ITEMS STAGGERED REVEAL
         document.addEventListener("DOMContentLoaded", () => {
-
             const items = document.querySelectorAll(".scan-item");
-
-            items.forEach((item, index) => {
-                setTimeout(() => {
-                    item.classList.add("show");
-                }, 600 * (index + 1)); // staggered reveal
+            items.forEach((item, i) => {
+                setTimeout(() => item.classList.add("show"), 600 * (i + 1));
             });
         });
-
     </script>
 </body>
 </html>
